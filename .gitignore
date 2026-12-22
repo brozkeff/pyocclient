@@ -5,3 +5,6 @@ dist/
 __pycache__/
 *.py[cod]
 
+
+# Local ownCloud integration tests and temporary credentials
+.local-owncloud11-test/

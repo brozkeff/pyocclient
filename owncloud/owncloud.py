@@ -355,6 +355,7 @@ class Client(object):
         """
 
         self._session = requests.session()
+        self._session.headers.update({'X-Requested-With': 'XMLHttpRequest'})
         self._session.verify = self._verify_certs
         self._session.auth = (user_id, password)
 
@@ -386,6 +387,7 @@ class Client(object):
 
     def anon_login(self, folder_token, folder_password=''):
         self._session = requests.session()
+        self._session.headers.update({'X-Requested-With': 'XMLHttpRequest'})
         self._session.verify = self._verify_certs
         self._session.auth = (folder_token, folder_password)
 

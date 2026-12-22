@@ -1,6 +1,11 @@
 Changelog
 =========
 
+0.6+brozkeff.20261222.sha.a33ddcbb.r3
+----------------------------------------
+
+- Send X-Requested-With on authenticated and public-link sessions [brozkeff]
+
 0.6+brozkeff.20261026.sha.a33ddcbb.r2
 ---------------------------------
 
