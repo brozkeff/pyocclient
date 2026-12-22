@@ -5,6 +5,7 @@ Changelog
 ----------------------------------------
 
 - Send X-Requested-With on authenticated and public-link sessions [brozkeff]
+- Select the directory ZIP route according to the ownCloud version [brozkeff]
 
 0.6+brozkeff.20261026.sha.a33ddcbb.r2
 ---------------------------------

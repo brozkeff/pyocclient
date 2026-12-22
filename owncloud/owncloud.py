@@ -530,7 +530,12 @@ class Client(object):
         :raises: HTTPResponseError in case an HTTP error status was returned
         """
         remote_path = self._normalize_path(remote_path)
-        url = self.url + 'index.php/apps/files/ajax/download.php?dir=' \
+        try:
+            major_version = int(self._version.split('.')[0])
+        except (AttributeError, ValueError):
+            major_version = 0
+        endpoint = 'download' if major_version >= 11 else 'download.php'
+        url = self.url + 'index.php/apps/files/ajax/' + endpoint + '?dir=' \
               + parse.quote(remote_path)
         res = self._session.get(url, stream=True)
         if res.status_code == 200:
