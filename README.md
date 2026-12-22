@@ -11,19 +11,19 @@ PyPI.
 
 ## Install
 
-Install the latest maintenance revision, pinned to its commit, with `uv`:
+Install the latest maintenance revision, pinned to its tag, with `uv`:
 
 ```bash
-uv add "pyocclient @ git+https://github.com/brozkeff/pyocclient.git@de5832044712b41ca11029521eca3eceaf5985a0"
+uv add "pyocclient @ git+https://github.com/brozkeff/pyocclient.git@v0.6+brozkeff.20261222.sha.a33ddcbb.r3"
 ```
 
 With `pip`:
 
 ```bash
-pip install "pyocclient @ git+https://github.com/brozkeff/pyocclient.git@de5832044712b41ca11029521eca3eceaf5985a0"
+pip install "pyocclient @ git+https://github.com/brozkeff/pyocclient.git@v0.6+brozkeff.20261222.sha.a33ddcbb.r3"
 ```
 
-The commit hash pins a reproducible snapshot.
+The tag pins a reproducible snapshot.
 
 ## Usage
 
