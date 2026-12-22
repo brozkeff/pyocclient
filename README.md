@@ -11,30 +11,19 @@ PyPI.
 
 ## Install
 
-With `uv`:
+Install the latest maintenance revision, pinned to its commit, with `uv`:
 
 ```bash
-uv add "pyocclient @ git+https://github.com/brozkeff/pyocclient.git"
+uv add "pyocclient @ git+https://github.com/brozkeff/pyocclient.git@de5832044712b41ca11029521eca3eceaf5985a0"
 ```
 
 With `pip`:
 
 ```bash
-pip install "pyocclient @ git+https://github.com/brozkeff/pyocclient.git"
+pip install "pyocclient @ git+https://github.com/brozkeff/pyocclient.git@de5832044712b41ca11029521eca3eceaf5985a0"
 ```
 
-To pin maintenance revision 2, including the error-body handling fixes:
-
-```bash
-uv add "pyocclient @ git+https://github.com/brozkeff/pyocclient.git@v0.6+brozkeff.20261026.sha.a33ddcbb.r2"
-```
-
-The same tag suffix works with the `pip install` command above. The unpinned
-commands install the default branch; use a tag or full commit hash for a
-reproducible snapshot.
-
-The original June 22 revision remains available at tag
-`v0.6+brozkeff.20260622.sha.a33ddcbb.r1`.
+The commit hash pins a reproducible snapshot.
 
 ## Usage
 
@@ -58,7 +47,7 @@ Fork builds use PEP 440 local versions based on upstream `0.6`:
 Example:
 
 ```text
-0.6+brozkeff.20261026.sha.a33ddcbb.r2
+0.6+brozkeff.20261222.sha.a33ddcbb.r3
 ```
 
 This keeps the fork clearly tied to the official 0.6 release while allowing
@@ -91,6 +80,10 @@ The current fork baseline is:
 - Fix Python 3.12 invalid escape `SyntaxWarning` messages in docstrings.
 - Declare this fork as Python 3-only maintenance metadata.
 - Fix error-body inspection for integer status codes and Python 3 OCS responses.
+- Send the `X-Requested-With` header for authenticated and public-link
+  sessions, including public WebDAV access on ownCloud 11.
+- Select the directory ZIP download route by server version: ownCloud 11 and
+  newer use the extensionless route, while older versions retain `.php`.
 
 The original integration tests require a configured live ownCloud instance.
 For local compatibility checks, build the package and verify import:
